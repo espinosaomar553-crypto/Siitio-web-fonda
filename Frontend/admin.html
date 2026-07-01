@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin — Fonda Llano Bonito</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rojo:     #c81d25;
+      --amarillo: #f4b400;
+      --fondo:    #1a1a1a;
+      --panel:    #242424;
+      --borde:    rgba(255,255,255,0.08);
+      --texto:    #f0ebe3;
+      --suave:    rgba(240,235,227,0.5);
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      min-height: 100vh;
+    }
+
+    /* --- LOGIN --- */
+    #loginScreen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .login-box {
+      background: var(--panel);
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      padding: 48px 40px;
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+    }
+
+    .login-box h1 {
+      font-size: 1.6rem;
+      margin-bottom: 6px;
+      color: var(--amarillo);
+    }
+
+    .login-box p {
+      color: var(--suave);
+      font-size: 0.9rem;
+      margin-bottom: 32px;
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--suave);
+      margin-bottom: 6px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      color: var(--texto);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-group input:focus { border-color: var(--amarillo); }
+
+    .btn-login {
+      width: 100%;
+      padding: 13px;
+      background: var(--rojo);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+
+    .btn-login:hover { background: #a51920; }
+
+    #loginError {
+      color: #ff6b6b;
+      font-size: 0.85rem;
+      margin-top: 12px;
+      display: none;
+    }
+
+    /* --- PANEL PRINCIPAL --- */
+    #adminPanel { display: none; }
+
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--borde);
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 { font-size: 1.2rem; color: var(--amarillo); }
+    header span { color: var(--suave); font-size: 0.85rem; }
+
+    .btn-logout {
+      background: transparent;
+      border: 1px solid var(--borde);
+      color: var(--suave);
+      padding: 7px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+    .btn-logout:hover { border-color: var(--rojo); color: #ff6b6b; }
+
+    main { padding: 28px; max-width: 1100px; margin: 0 auto; }
+
+    /* --- STATS --- */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+
+    .stat-card__label { font-size: 0.8rem; color: var(--suave); margin-bottom: 8px; }
+    .stat-card__value { font-size: 1.8rem; font-weight: 700; color: var(--texto); }
+    .stat-card__value span { font-size: 1rem; color: var(--amarillo); }
+
+    /* --- TABLA DE PEDIDOS --- */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 { font-size: 1.1rem; }
+
+    .btn-refresh {
+      background: transparent;
+      border: 1px solid var(--borde);
+      color: var(--suave);
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      transition: all 0.2s;
+    }
+    .btn-refresh:hover { border-color: var(--amarillo); color: var(--amarillo); }
+
+    .tabla-wrap {
+      background: var(--panel);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+
+    thead th {
+      background: rgba(255,255,255,0.04);
+      padding: 14px 18px;
+      text-align: left;
+      font-size: 0.78rem;
+      color: var(--suave);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--borde);
+      transition: background 0.15s;
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(255,255,255,0.03); }
+
+    tbody td {
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      vertical-align: top;
+    }
+
+    .pedido-num {
+      font-weight: 700;
+      color: var(--amarillo);
+      font-family: monospace;
+      font-size: 1rem;
+    }
+
+    .items-list { color: var(--suave); font-size: 0.85rem; line-height: 1.7; }
+    .items-list strong { color: var(--texto); }
+
+    .total-cell { font-weight: 700; color: var(--texto); font-family: monospace; }
+
+    .fecha-cell { color: var(--suave); font-size: 0.82rem; }
+
+    /* Badge de estado */
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge--pendiente { background: rgba(244,180,0,0.15); color: var(--amarillo); }
+    .badge--visto     { background: rgba(99,179,237,0.15); color: #63b3ed; }
+    .badge--completado{ background: rgba(72,187,120,0.15); color: #48bb78; }
+
+    /* Select de estado */
+    .estado-select {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--borde);
+      color: var(--texto);
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px;
+      color: var(--suave);
+    }
+    .empty-state span { font-size: 2rem; display: block; margin-bottom: 12px; }
+
+    #loadingMsg { text-align: center; padding: 40px; color: var(--suave); }
+  </style>
+</head>
+<body>
+
+<!-- ===== LOGIN ===== -->
+<div id="loginScreen">
+  <div class="login-box">
+    <h1>🍽️ Fonda Llano Bonito</h1>
+    <p>Panel de administración</p>
+
+    <div class="input-group">
+      <label>Usuario</label>
+      <input type="text" id="loginUsuario" placeholder="admin" autocomplete="username">
+    </div>
+    <div class="input-group">
+      <label>Contraseña</label>
+      <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password">
+    </div>
+
+    <button class="btn-login" onclick="iniciarSesion()">Entrar</button>
+    <p id="loginError">Usuario o contraseña incorrectos.</p>
+  </div>
+</div>
+
+<!-- ===== PANEL ADMIN ===== -->
+<div id="adminPanel">
+  <header>
+    <h1>🍽️ Panel de Pedidos</h1>
+    <div style="display:flex;align-items:center;gap:16px">
+      <span id="adminNombre"></span>
+      <button class="btn-logout" onclick="cerrarSesion()">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-card__label">Total pedidos</div>
+        <div class="stat-card__value" id="statTotal">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__label">Pendientes</div>
+        <div class="stat-card__value" id="statPendientes" style="color:var(--amarillo)">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__label">Completados</div>
+        <div class="stat-card__value" id="statCompletados" style="color:#48bb78">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__label">Recaudado hoy</div>
+        <div class="stat-card__value" id="statHoy">$<span>0.00</span></div>
+      </div>
+    </div>
+
+    <!-- Tabla pedidos -->
+    <div class="section-header">
+      <h2>Pedidos recibidos</h2>
+      <button class="btn-refresh" onclick="cargarPedidos()">⟳ Actualizar</button>
+    </div>
+
+    <div class="tabla-wrap">
+      <div id="loadingMsg">Cargando pedidos…</div>
+      <table id="tablaPedidos" style="display:none">
+        <thead>
+          <tr>
+            <th># Pedido</th>
+            <th>Productos</th>
+            <th>Total</th>
+            <th>Fecha y hora</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyPedidos"></tbody>
+      </table>
+      <div class="empty-state" id="emptyState" style="display:none">
+        <span>🛒</span>
+        Aún no hay pedidos registrados.
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  const API = 'api';
+
+  /* ===== LOGIN ===== */
+  async function iniciarSesion() {
+    const usuario  = document.getElementById('loginUsuario').value.trim();
+    const password = document.getElementById('loginPass').value.trim();
+    const errEl    = document.getElementById('loginError');
+    errEl.style.display = 'none';
+
+    try {
+      const res  = await fetch(`${API}/admin/login.php`, {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({ usuario, password })
+      });
+      const json = await res.json();
+
+      if (json.ok) {
+        document.getElementById('adminNombre').textContent = '👤 ' + json.data.usuario;
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('adminPanel').style.display  = 'block';
+        cargarPedidos();
+        // Auto-refrescar cada 30 segundos
+        setInterval(cargarPedidos, 30000);
+      } else {
+        errEl.style.display = 'block';
+      }
+    } catch {
+      errEl.textContent    = 'No se pudo conectar al servidor.';
+      errEl.style.display  = 'block';
+    }
+  }
+
+  async function cerrarSesion() {
+    await fetch(`${API}/admin/login.php`, { method: 'DELETE' });
+    location.reload();
+  }
+
+  // Login con Enter
+  document.getElementById('loginPass').addEventListener('keydown', e => {
+    if (e.key === 'Enter') iniciarSesion();
+  });
+
+  /* ===== CARGAR PEDIDOS ===== */
+  async function cargarPedidos() {
+    try {
+      const res  = await fetch(`${API}/admin/pedidos.php`);
+      const json = await res.json();
+
+      if (!json.ok) return;
+
+      const pedidos = json.data;
+      const tbody   = document.getElementById('tbodyPedidos');
+      const loading = document.getElementById('loadingMsg');
+      const tabla   = document.getElementById('tablaPedidos');
+      const empty   = document.getElementById('emptyState');
+
+      loading.style.display = 'none';
+
+      if (pedidos.length === 0) {
+        empty.style.display = 'block';
+        tabla.style.display = 'none';
+        return;
+      }
+
+      empty.style.display = 'none';
+      tabla.style.display = 'table';
+
+      // Stats
+      const hoy = new Date().toISOString().slice(0, 10);
+      const pendientes  = pedidos.filter(p => p.estado === 'pendiente').length;
+      const completados = pedidos.filter(p => p.estado === 'completado').length;
+      const totalHoy    = pedidos
+        .filter(p => p.creado_en.startsWith(hoy))
+        .reduce((s, p) => s + p.total, 0);
+
+      document.getElementById('statTotal').textContent      = pedidos.length;
+      document.getElementById('statPendientes').textContent = pendientes;
+      document.getElementById('statCompletados').textContent= completados;
+      document.getElementById('statHoy').innerHTML          = `$<span>${totalHoy.toFixed(2)}</span>`;
+
+      // Filas
+      tbody.innerHTML = pedidos.map(p => {
+        const itemsHtml = p.items.map(i =>
+          `<strong>${i.cantidad}×</strong> ${i.nombre} <em style="color:var(--amarillo)">$${i.subtotal.toFixed(2)}</em>`
+        ).join('<br>');
+
+        const fecha = new Date(p.creado_en).toLocaleString('es-PA', {
+          day: '2-digit', month: '2-digit', year: 'numeric',
+          hour: '2-digit', minute: '2-digit'
+        });
+
+        return `
+          <tr>
+            <td><span class="pedido-num">#${String(p.id).padStart(5,'0')}</span></td>
+            <td><div class="items-list">${itemsHtml}</div></td>
+            <td><span class="total-cell">$${p.total.toFixed(2)}</span></td>
+            <td><span class="fecha-cell">${fecha}</span></td>
+            <td>
+              <select class="estado-select" onchange="cambiarEstado(${p.id}, this.value)">
+                <option value="pendiente"  ${p.estado==='pendiente'  ? 'selected':''}>⏳ Pendiente</option>
+                <option value="visto"      ${p.estado==='visto'      ? 'selected':''}>👀 Visto</option>
+                <option value="completado" ${p.estado==='completado' ? 'selected':''}>✅ Completado</option>
+              </select>
+            </td>
+          </tr>`;
+      }).join('');
+
+    } catch {
+      document.getElementById('loadingMsg').textContent = 'Error al cargar pedidos.';
+    }
+  }
+
+  /* ===== CAMBIAR ESTADO ===== */
+  async function cambiarEstado(id, estado) {
+    await fetch(`${API}/admin/pedidos.php?id=${id}`, {
+      method:  'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ estado })
+    });
+  }
+</script>
+</body>
+</html>
