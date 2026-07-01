@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fonda Tradicional · Avenida Juana Tello, Chitré</title>
+  <meta name="description" content="Fonda Tradicional — comida casera panameña en Avenida Juana Tello, Chitré, Herrera. Hot dogs, arroz con pollo, patacones, chichas y más.">
+
+  <!-- Tipografías: Fraunces (display), Plus Jakarta Sans (texto), Space Mono (precios / etiquetas tipo comanda) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ BARRA DE AVISO SUPERIOR ============ -->
+  <div class="topbar" id="topbar">
+    <p>🔥 Abierto hoy &middot; Lunes a Sábado, 7:00 a.m. – 9:00 p.m. &middot; Av. Juana Tello, Chitré</p>
+  </div>
+
+  <!-- ============ NAVEGACIÓN FIJA ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#inicio" class="nav__brand">
+        <span class="nav__brand-mark">FT</span>
+        <span class="nav__brand-text">Fonda<br>Tradicional</span>
+      </a>
+
+      <nav class="nav__links" id="navLinks">
+        <a href="#inicio" class="nav__link active" data-nav>Inicio</a>
+        <a href="#nosotros" class="nav__link" data-nav>Sobre Nosotros</a>
+        <a href="#menu" class="nav__link" data-nav>Menú</a>
+        <a href="#ubicacion" class="nav__link" data-nav>Ubicación</a>
+        <a href="#contacto" class="nav__link" data-nav>Contacto</a>
+      </nav>
+
+      <a href="#contacto" class="nav__cta">Ordenar ahora</a>
+
+      <button class="nav__burger" id="burgerBtn" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="inicio">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="hero__overlay" aria-hidden="true"></div>
+
+    <div class="hero__content">
+      <p class="hero__eyebrow">Av. Juana Tello · Chitré, Herrera</p>
+      <h1 class="hero__title">
+        Sabor casero,<br>
+        <span>servido al paso.</span>
+      </h1>
+      <p class="hero__subtitle">
+        Arroz con pollo recién hecho, patacones que truenan y chichas frías.
+        La parada de siempre en Chitré para comer rico y barato.
+      </p>
+      <div class="hero__actions">
+        <a href="#menu" class="btn btn--primary">Ver el menú</a>
+        <a href="#ubicacion" class="btn btn--ghost">Cómo llegar</a>
+      </div>
+
+      <div class="hero__ticker" aria-hidden="true">
+        <div class="hero__ticker-track">
+           <img src="imagenes/hot dog.jpg" alt="Hot Dog">
+          <span>Arroz con Pollo</span><span>·</span>
+          <span>Patacones</span><span>·</span>
+          <span>Pollo Asado</span><span>·</span>
+          <span>Chicha de Naranja</span><span>·</span>
+          <span>Empanadas</span><span>·</span>
+          <span>Carne Asada</span><span>·</span>
+          <span>Hot Dog</span><span>·</span>
+          <span>Arroz con Pollo</span><span>·</span>
+          <span>Patacones</span><span>·</span>
+          <span>Pollo Asado</span><span>·</span>
+          <span>Chicha de Naranja</span><span>·</span>
+          <span>Empanadas</span><span>·</span>
+          <span>Carne Asada</span><span>·</span>
+          <span>Hot Dog</span><span>·</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="#nosotros" class="hero__scroll" aria-label="Bajar a la siguiente sección">
+      <span></span>
+    </a>
+  </section>
+
+  <!-- ============ SOBRE NOSOTROS ============ -->
+  <section class="about" id="nosotros">
+    <div class="container about__grid">
+
+      <div class="about__media reveal">
+        <div class="about__photo about__photo--main"></div>
+        <div class="about__photo about__photo--small"></div>
+        <div class="about__badge">
+          <span class="about__badge-num">+10</span>
+          <span class="about__badge-label">años<br>sirviendo<br>a Chitré</span>
+        </div>
+      </div>
+
+      <div class="about__copy">
+        <p class="eyebrow reveal">Sobre nosotros</p>
+        <h2 class="section-title reveal">La fonda del barrio,<br>donde todos comen bien.</h2>
+        <p class="about__text reveal">
+          Somos una fonda familiar ubicada sobre la Avenida Juana Tello, en Chitré.
+          Aquí no hay menú complicado ni espera larga: hay comida panameña hecha
+          con tiempo, fritos calientes recién salidos del aceite y bebidas bien frías
+          para el calor herrerano.
+        </p>
+        <p class="about__text reveal">
+          Desde un hot dog rápido para el receso hasta un plato completo de
+          arroz con pollo para llevar a casa, cocinamos cada pedido al momento
+          porque la comida de fonda se respeta.
+        </p>
+
+        <ul class="about__features reveal">
+          <li>
+            <span class="about__feature-icon">🍗</span>
+            <div>
+              <strong>Hecho al momento</strong>
+              <p>Nada de bandejas frías esperando. Se cocina cuando llega el pedido.</p>
+            </div>
+          </li>
+          <li>
+            <span class="about__feature-icon">💸</span>
+            <div>
+              <strong>Precios de fonda</strong>
+              <p>Comida buena no tiene que ser cara. Por eso todo empieza en $0.25.</p>
+            </div>
+          </li>
+          <li>
+            <span class="about__feature-icon">📍</span>
+            <div>
+              <strong>Fácil de encontrar</strong>
+              <p>Sobre la Av. Juana Tello, en pleno corazón de Chitré.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ MENÚ ============ -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <p class="eyebrow eyebrow--light reveal">Nuestro menú</p>
+      <h2 class="section-title section-title--light reveal">Lo que se sirve hoy</h2>
+      <p class="menu__intro reveal">
+        Precios en dólares. Pregunta por las combinaciones y porciones para grupos.
+      </p>
+
+      <div class="menu__tabs reveal" role="tablist" aria-label="Categorías del menú">
+        <button class="menu__tab active" data-target="comidas" role="tab" aria-selected="true">Comidas</button>
+        <button class="menu__tab" data-target="bebidas" role="tab" aria-selected="false">Bebidas</button>
+      </div>
+
+      <!-- PANEL: COMIDAS -->
+      <div class="menu__panel active" id="comidas" role="tabpanel">
+        <div class="menu__cards">
+
+          <div class="menu__card reveal">
+            <div class="menu__card-img"><img src="imagenes/hot dog.jpg" alt="Hot Dog" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Hot Dog</span>
+                <span class="menu__card-price">$1.25</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card reveal">
+            <div class="menu__card-img"><img src="imagenes/chili dog.jpg" alt="Chili Dog" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Chili Dog</span>
+                <span class="menu__card-price">$2.50</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card reveal">
+            <div class="menu__card-img"><img src="imagenes/choripan.jpg" alt="Choripán" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Choripán</span>
+                <span class="menu__card-price">$3.50</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card reveal">
+            <div class="menu__card-img"><img src="imagenes/pedazo de pizza.jpg" alt="Pedazo de Pizza" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Pedazo de Pizza</span>
+                <span class="menu__card-price">$1.50</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card menu__card--featured reveal">
+            <div class="menu__card-img"><img src="imagenes/arroz con pollo.jpg" alt="Arroz con Pollo" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Arroz con Pollo</span>
+                <span class="menu__card-price">$3.50</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card reveal">
+            <div class="menu__card-img"><img src="imagenes/arroz amarillo.jpg" alt="Arroz Amarillo" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Arroz Amarillo</span>
+                <span class="menu__card-price">$2.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card reveal">
+            <div class="menu__card-img"><img src="imagenes/empanadas.jpg" alt="Empanadas" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Empanadas</span>
+                <span class="menu__card-price">$1.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card reveal">
+            <div class="menu__card-img"><img src="imagenes/yuca frita.jpg" alt="Yuca Frita" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Yuca Frita (3)</span>
+                <span class="menu__card-price">$0.25</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card reveal">
+            <div class="menu__card-img"><img src="imagenes/yuca sancochada.jpg" alt="Yuca Sancochada" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Yuca Sancochada (3)</span>
+                <span class="menu__card-price">$0.25</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card reveal">
+            <div class="menu__card-img"><img src="imagenes/patacones.jpg" alt="Patacones" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Patacones (3)</span>
+                <span class="menu__card-price">$0.25</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card reveal">
+            <div class="menu__card-img"><img src="imagenes/chicharrones.jpg" alt="Chicharrones" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Chicharrones</span>
+                <span class="menu__card-price">$1.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card menu__card--featured reveal">
+            <div class="menu__card-img"><img src="imagenes/alitas de pollo.jpg" alt="Alitas de Pollo" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Alitas de Pollo (6 und.)</span>
+                <span class="menu__card-price">$5.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card reveal">
+            <div class="menu__card-img"><img src="imagenes/pechuga de pollo.jpg" alt="Pechuga de Pollo" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Pechuga de Pollo</span>
+                <span class="menu__card-price">$1.50</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card reveal">
+            <div class="menu__card-img"><img src="imagenes/muslo de pollo.jpg" alt="Muslo de Pollo" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Muslo de Pollo</span>
+                <span class="menu__card-price">$1.50</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card menu__card--featured reveal">
+            <div class="menu__card-img"><img src="imagenes/pollo asado.jpg" alt="Pollo Asado" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Pollo Asado (1/4)</span>
+                <span class="menu__card-price">$4.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card reveal">
+            <div class="menu__card-img"><img src="imagenes/higado encebollado.jpg" alt="Hígado Encebollado" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Hígado Encebollado (6)</span>
+                <span class="menu__card-price">$1.50</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card reveal">
+            <div class="menu__card-img"><img src="imagenes/chuleta de puerco.jpg" alt="Chuleta de Puerco" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Chuleta de Puerco</span>
+                <span class="menu__card-price">$2.50</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card reveal">
+            <div class="menu__card-img"><img src="imagenes/carne frita.jpg" alt="Carne Frita" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Carne Frita</span>
+                <span class="menu__card-price">$1.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card menu__card--featured reveal">
+            <div class="menu__card-img"><img src="imagenes/carne asada.jpg" alt="Carne Asada" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Carne Asada</span>
+                <span class="menu__card-price">$5.00</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- PANEL: BEBIDAS -->
+      <div class="menu__panel" id="bebidas" role="tabpanel" hidden>
+        <div class="menu__cards">
+
+          <div class="menu__card reveal">
+            <div class="menu__card-img"><img src="imagenes/coca cola.jpg" alt="Coca-Cola" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Coca-Cola</span>
+                <span class="menu__card-price">$1.25</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card reveal">
+            <div class="menu__card-img"><img src="imagenes/squirt.jpg" alt="Squirt" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Squirt</span>
+                <span class="menu__card-price">$1.25</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card reveal">
+            <div class="menu__card-img"><img src="imagenes/canada dry.jpg" alt="Canada Dry Ginger Ale" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Canada Dry Ginger Ale</span>
+                <span class="menu__card-price">$1.25</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card reveal">
+            <div class="menu__card-img"><img src="imagenes/kist fresa.jpg" alt="Kist Fresa" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Kist Fresa</span>
+                <span class="menu__card-price">$1.25</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card reveal">
+            <div class="menu__card-img"><img src="imagenes/kist manzana.jpg" alt="Kist Manzana" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Kist Manzana</span>
+                <span class="menu__card-price">$1.25</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card menu__card--featured reveal">
+            <div class="menu__card-img"><img src="imagenes/malteada de vainilla.jpg" alt="Malteada de Vainilla" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Malteada de Vainilla</span>
+                <span class="menu__card-price">$3.50</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card menu__card--featured reveal">
+            <div class="menu__card-img"><img src="imagenes/malteada de fresa.jpg" alt="Malteada de Fresa" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Malteada de Fresa</span>
+                <span class="menu__card-price">$3.50</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card reveal">
+            <div class="menu__card-img"><img src="imagenes/chicha de naranja.jpg" alt="Chicha de Naranja" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Chicha de Naranja</span>
+                <span class="menu__card-price">$1.50</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card reveal">
+            <div class="menu__card-img"><img src="imagenes/chicha de piña.jpg" alt="Chicha de Piña" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Chicha de Piña</span>
+                <span class="menu__card-price">$1.50</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card reveal">
+            <div class="menu__card-img"><img src="imagenes/chicha de naranjilla.jpg" alt="Chicha de Naranjilla" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Chicha de Naranjilla</span>
+                <span class="menu__card-price">$1.50</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu__card reveal">
+            <div class="menu__card-img"><img src="imagenes/botella de agua.jpg" alt="Botella de Agua" loading="lazy"></div>
+            <div class="menu__card-body">
+              <div class="menu__card-body-row">
+                <span class="menu__card-name">Botella de Agua</span>
+                <span class="menu__card-price">$1.00</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ UBICACIÓN ============ -->
+  <section class="location" id="ubicacion">
+    <div class="container location__grid">
+      <div class="location__copy reveal">
+        <p class="eyebrow">Ubicación</p>
+        <h2 class="section-title">Búscanos sobre<br>Juana Tello</h2>
+        <p class="location__text">
+          Estamos en la Avenida Juana Tello, Chitré, provincia de Herrera.
+          Fácil acceso a pie o en carro, con espacio para recoger tu pedido rápido.
+        </p>
+
+        <div class="location__details">
+          <div class="location__detail">
+            <span class="location__icon">📍</span>
+            <div>
+              <strong>Dirección</strong>
+              <p>Avenida Juana Tello, Chitré, Herrera, Panamá</p>
+            </div>
+          </div>
+          <div class="location__detail">
+            <span class="location__icon">🕒</span>
+            <div>
+              <strong>Horario</strong>
+              <p>Lunes a sábado: 7:00 a.m. – 9:00 p.m.<br>Domingo: 8:00 a.m. – 3:00 p.m.</p>
+            </div>
+          </div>
+          <div class="location__detail">
+            <span class="location__icon">🚗</span>
+            <div>
+              <strong>Para llevar</strong>
+              <p>Pedidos para llevar y entrega a domicilio en la zona.</p>
+            </div>
+          </div>
+        </div>
+
+        <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&query=Avenida+Juana+Tello+Chitr%C3%A9+Panam%C3%A1" target="_blank" rel="noopener">Abrir en Google Maps</a>
+      </div>
+
+      <div class="location__map reveal">
+        <iframe
+          title="Mapa de la fonda en Avenida Juana Tello, Chitré"
+          src="https://maps.google.com/maps?q=Avenida%20Juana%20Tello%2C%20Chitr%C3%A9%2C%20Panam%C3%A1&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACTO ============ -->
+  <section class="contact" id="contacto">
+    <div class="container contact__grid">
+      <div class="contact__copy reveal">
+        <p class="eyebrow">Contacto</p>
+        <h2 class="section-title">¿Hacemos<br>tu pedido?</h2>
+        <p class="contact__text">
+          Escríbenos o llámanos y te lo dejamos listo para recoger.
+          También puedes dejarnos un mensaje aquí abajo.
+        </p>
+
+        <div class="contact__links">
+          <a href="tel:+5070000000" class="contact__link">
+            <span class="contact__link-icon">📞</span>
+            <span>+507 0000-0000</span>
+          </a>
+          <a href="https://wa.me/5070000000" target="_blank" rel="noopener" class="contact__link">
+            <span class="contact__link-icon">💬</span>
+            <span>WhatsApp</span>
+          </a>
+          <a href="mailto:contacto@fondatradicional.com" class="contact__link">
+            <span class="contact__link-icon">✉️</span>
+            <span>contacto@fondatradicional.com</span>
+          </a>
+        </div>
+      </div>
+
+      <form class="contact__form reveal" id="contactForm" novalidate>
+        <div class="form__row">
+          <label for="name">Nombre</label>
+          <input type="text" id="name" name="name" placeholder="Tu nombre" required>
+        </div>
+        <div class="form__row">
+          <label for="phone">Teléfono</label>
+          <input type="tel" id="phone" name="phone" placeholder="6000-0000" required>
+        </div>
+        <div class="form__row">
+          <label for="message">Mensaje</label>
+          <textarea id="message" name="message" rows="4" placeholder="Cuéntanos qué se te antoja..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Enviar mensaje</button>
+        <p class="form__note" id="formNote" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <span class="nav__brand-mark nav__brand-mark--footer">FT</span>
+        <p>Fonda Tradicional</p>
+        <p class="footer__tag">Comida casera, Av. Juana Tello, Chitré.</p>
+      </div>
+
+      <nav class="footer__links" aria-label="Enlaces del pie de página">
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Sobre Nosotros</a>
+        <a href="#menu">Menú</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="footer__hours">
+        <strong>Horario</strong>
+        <p>Lun – Sáb: 7:00 a.m. – 9:00 p.m.</p>
+        <p>Dom: 8:00 a.m. – 3:00 p.m.</p>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>&copy; <span id="year"></span> Fonda Tradicional. Avenida Juana Tello, Chitré, Herrera, Panamá.</p>
+    </div>
+  </footer>
+
+  <!-- ============ BOTÓN VOLVER ARRIBA ============ -->
+  <button id="backToTop" class="back-to-top" aria-label="Volver arriba">↑</button>
+
+  <!-- ============ CARRITO FLOTANTE ============ -->
+  <button class="cart-fab" id="cartFab" aria-label="Ver carrito">
+    🛒
+    <span class="cart-fab__count" id="cartCount">0</span>
+  </button>
+
+  <!-- ============ PANEL DEL CARRITO ============ -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-panel" id="cartPanel" aria-label="Resumen del pedido">
+    <div class="cart-panel__header">
+      <h3>Tu pedido</h3>
+      <button class="cart-panel__close" id="cartClose" aria-label="Cerrar carrito">✕</button>
+    </div>
+
+    <ul class="cart-list" id="cartList"></ul>
+
+    <div class="cart-empty" id="cartEmpty">
+      <span>🍽️</span>
+      <p>Aún no has agregado nada.</p>
+    </div>
+
+    <div class="cart-panel__footer" id="cartFooter">
+      <div class="cart-total">
+        <span>Total</span>
+        <span class="cart-total__amount" id="cartTotal">$0.00</span>
+      </div>
+      <button class="btn btn--primary btn--full" id="cartConfirmar" onclick="confirmarPedidoGlobal()">Confirmar pedido</button>
+      <button class="btn btn--outline btn--full" id="cartClear" style="margin-top:8px">Vaciar pedido</button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
